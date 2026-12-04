@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stadium BD — Bangladesh's Stadiums</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <h1>Stadium BD</h1>
+      <p class="subtitle">Bangladesh’s stadiums — capacities, history, match-day planning</p>
+    </div>
+    <button id="lang-btn" class="lang-btn">বাংলা</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="stadiums">Stadiums</button>
+    <button class="tab-btn" data-tab="compare">Compare</button>
+    <button class="tab-btn" data-tab="matchday">Match Day</button>
+    <button class="tab-btn" data-tab="records">Records</button>
+    <button class="tab-btn" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" data-tab="data">My Data</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Stadiums -->
+  <section id="tab-stadiums" class="tab-panel">
+    <div class="filters">
+      <input id="stadium-search" type="search" placeholder="Search stadium, city or area…">
+      <select id="stadium-sport" aria-label="Sport"></select>
+      <select id="stadium-city" aria-label="City"></select>
+      <select id="stadium-status" aria-label="Status"></select>
+      <select id="stadium-sort" aria-label="Sort"></select>
+      <label class="range-label"><span id="min-cap-label">Min capacity</span>
+        <input id="min-cap" type="range" min="0" max="40000" step="5000" value="0">
+      </label>
+      <label for="fav-only" class="fav-toggle"><input type="checkbox" id="fav-only"> <span>Favourites only</span></label>
+    </div>
+    <p id="stadium-count" class="count"></p>
+    <div id="stadium-list" class="stadium-grid"></div>
+    <p id="capacity-note" class="note"></p>
+  </section>
+
+  <!-- Compare -->
+  <section id="tab-compare" class="tab-panel" hidden>
+    <div id="cmp-table-wrap"></div>
+    <p id="cmp-note" class="note"></p>
+  </section>
+
+  <!-- Match day -->
+  <section id="tab-matchday" class="tab-panel" hidden>
+    <h2 id="matchday-title">Match-day budget</h2>
+    <p id="budget-note" class="note"></p>
+    <div class="estimator">
+      <div class="form-row">
+        <label for="est-band">Ticket band</label>
+        <select id="est-band"></select>
+      </div>
+      <div class="form-row">
+        <label for="est-people">People</label>
+        <input id="est-people" type="number" min="1" max="20" value="2">
+      </div>
+      <div class="form-row">
+        <label for="est-transport">Transport per person (৳)</label>
+        <input id="est-transport" type="number" min="0" max="10000" value="200">
+      </div>
+      <div class="form-row">
+        <label for="est-food">Food &amp; drink per person (৳)</label>
+        <input id="est-food" type="number" min="0" max="5000" value="300">
+      </div>
+      <button id="est-calc" class="primary">Calculate</button>
+      <p id="est-error" class="error" hidden></p>
+      <div id="est-result" class="result" hidden>
+        <div class="result-row"><span class="r-tickets">Tickets</span><strong id="est-tickets"></strong></div>
+        <div class="result-row"><span class="r-transport">Transport</span><strong id="est-transport-total"></strong></div>
+        <div class="result-row"><span class="r-food">Food &amp; drink</span><strong id="est-food-total"></strong></div>
+        <div class="result-row total"><span class="r-total">Total</span><strong id="est-total"></strong></div>
+        <div class="result-row"><span class="r-per">Per person</span><strong id="est-per-person"></strong></div>
+      </div>
+    </div>
+    <h2 id="checklist-title">Match-day checklist</h2>
+    <p id="checklist-progress" class="count"></p>
+    <div id="checklist-box"></div>
+  </section>
+
+  <!-- Records -->
+  <section id="tab-records" class="tab-panel" hidden>
+    <h2 id="records-title">Records &amp; milestones</h2>
+    <div class="stat-grid">
+      <div class="stat"><strong id="stat-total-cap"></strong><span id="stat-total-cap-label"></span></div>
+      <div class="stat"><strong id="stat-count"></strong><span id="stat-count-label"></span></div>
+      <div class="stat"><strong id="stat-biggest"></strong><span id="stat-biggest-label"></span></div>
+      <div class="stat"><strong id="stat-oldest"></strong><span id="stat-oldest-label"></span></div>
+    </div>
+    <h3 id="milestones-title">Milestones</h3>
+    <ol id="milestones" class="timeline"></ol>
+  </section>
+
+  <!-- Quiz -->
+  <section id="tab-quiz" class="tab-panel" hidden>
+    <h2 id="quiz-title">Stadium quiz</h2>
+    <p id="quiz-best" class="count"></p>
+    <div id="quiz-box"></div>
+  </section>
+
+  <!-- My data -->
+  <section id="tab-data" class="tab-panel" hidden>
+    <h2 id="data-title">Your data</h2>
+    <div class="data-actions">
+      <button id="export-btn" class="primary">Export my data (JSON)</button>
+      <label id="import-label" class="import-label" for="import-file">Import JSON file</label>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+      <button id="erase-btn" class="danger">Erase all my data</button>
+    </div>
+    <p id="data-status" class="count"></p>
+    <h3 id="about-title">About &amp; sources</h3>
+    <p id="about-text"></p>
+    <p id="emergency" class="emergency"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Stadium BD — offline guide · localStorage only · zero network requests</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+  // Bridge data into namespaced globals for the DOM layer.
+  window.__data = DATA;
+</script>
+<script src="js/logic.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+  window.__i18n = I18N;
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>
